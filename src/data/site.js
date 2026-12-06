@@ -65,23 +65,10 @@ export const themes = [
   { id: 'azul', label: 'Azul', swatch: ['#0a1226', '#4f8cff'] },
 ]
 
-// VISTA PREVIA de la sección Clientes: datos de ejemplo, reemplazar por clientes reales.
-export const clients = ['Cliente 01', 'Cliente 02', 'Cliente 03', 'Cliente 04', 'Cliente 05', 'Cliente 06']
-
-export const testimonials = [
-  {
-    quote: 'Aquí irá el comentario de un cliente sobre su experiencia trabajando con Jursa Technologies.',
-    author: 'Nombre del cliente',
-    role: 'Cargo · Empresa',
-  },
-  {
-    quote: 'Espacio para un testimonio real: qué problema se resolvió y qué resultado obtuvo.',
-    author: 'Otro cliente',
-    role: 'Cargo · Empresa',
-  },
-  {
-    quote: 'Un tercer testimonio para mostrar confianza y resultados a nuevos clientes.',
-    author: 'Tercer cliente',
-    role: 'Cargo · Empresa',
-  },
+// Clientes que aparecen en la cinta de logos.
+// logo: ruta dentro de public/ (ej. 'clientes/mi-cliente.png'). Sin logo se muestra un espacio de ejemplo.
+export const clients = [
+  { name: 'Aroma Brumoso', logo: 'clientes/aroma-brumoso.png' },
+  { name: 'Tu marca aquí' },
+  { name: 'Tu marca aquí' },
 ]
