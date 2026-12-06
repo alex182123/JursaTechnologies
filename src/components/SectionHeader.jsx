@@ -1,5 +1,7 @@
 import Reveal from './Reveal.jsx'
 
+// Encabezado común de las secciones: etiqueta tipo código (// tag), título y descripción opcional.
+// Cada parte aparece escalonada al hacer scroll.
 export default function SectionHeader({ tag, title, children }) {
   return (
     <div className="max-w-2xl">

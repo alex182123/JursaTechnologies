@@ -10,9 +10,13 @@ function getInitialTheme() {
   return themes.some((t) => t.id === saved) ? saved : 'original'
 }
 
+// Selector flotante de paleta de colores (abajo a la derecha).
+// Cambiar de tema solo cambia el atributo data-theme de <html>; los colores
+// se redefinen en src/index.css, así que ningún componente necesita saber del tema.
 export default function ThemeSwitcher() {
   const [theme, setTheme] = useState(getInitialTheme)
 
+  // Aplica el tema y lo guarda para la próxima visita.
   useEffect(() => {
     document.documentElement.dataset.theme = theme
     localStorage.setItem(STORAGE_KEY, theme)

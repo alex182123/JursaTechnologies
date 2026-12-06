@@ -8,6 +8,9 @@ import Contact from './components/Contact.jsx'
 import Footer from './components/Footer.jsx'
 import ThemeSwitcher from './components/ThemeSwitcher.jsx'
 
+// Página única (one-page): las secciones se muestran en este orden.
+// Para reordenar o quitar una sección, mueve o borra su línea aquí
+// y su enlace en navLinks (src/data/site.js).
 export default function App() {
   return (
     <>

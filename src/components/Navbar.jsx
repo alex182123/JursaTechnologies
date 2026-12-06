@@ -3,9 +3,11 @@ import Logo from './Logo.jsx'
 import { navLinks } from '../data/site.js'
 import { useScrollProgress } from '../hooks/animation.js'
 
+// Menú fijo arriba. Transparente al inicio; al bajar toma fondo, borde y sombra.
+// En móvil (< md) los enlaces se ocultan y aparece un botón de hamburguesa.
 export default function Navbar() {
-  const [open, setOpen] = useState(false)
-  const progress = useScrollProgress()
+  const [open, setOpen] = useState(false) // menú móvil abierto/cerrado
+  const progress = useScrollProgress() // 0 = arriba, 1 = final de la página
   const scrolled = progress > 0.01
 
   return (
@@ -22,6 +24,7 @@ export default function Navbar() {
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
         <Logo />
 
+        {/* Enlaces de escritorio: el subrayado (after:) crece de izquierda a derecha al pasar el mouse */}
         <ul className="hidden items-center gap-8 md:flex">
           {navLinks.map((link) => (
             <li key={link.href}>
@@ -52,6 +55,7 @@ export default function Navbar() {
         </button>
       </nav>
 
+      {/* Menú desplegable de móvil; se cierra al elegir un enlace */}
       {open && (
         <ul className="space-y-1 border-t border-ink-700/60 px-6 py-4 md:hidden">
           {navLinks.map((link) => (

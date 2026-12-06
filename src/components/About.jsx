@@ -1,6 +1,7 @@
 import Reveal from './Reveal.jsx'
 import SectionHeader from './SectionHeader.jsx'
 
+// Valores del emprendimiento (lista de la derecha). Edita o agrega frases aquí.
 const values = [
   'Comunicación clara y directa en cada etapa.',
   'Código limpio, mantenible y documentado.',

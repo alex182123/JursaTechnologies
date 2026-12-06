@@ -2,6 +2,8 @@ import Reveal from './Reveal.jsx'
 import SectionHeader from './SectionHeader.jsx'
 import { steps } from '../data/site.js'
 
+// Proceso de trabajo en pasos ("steps" en src/data/site.js), con línea de tiempo vertical.
+// Cada punto late (animate-ping) con un desfase distinto para crear un efecto de onda.
 export default function Process() {
   return (
     <section id="proceso" className="scroll-mt-16 border-t border-ink-800 py-24">

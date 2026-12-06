@@ -2,6 +2,8 @@ import Reveal from './Reveal.jsx'
 import SectionHeader from './SectionHeader.jsx'
 import { services } from '../data/site.js'
 
+// Servicios: tarjetas generadas desde "services" en src/data/site.js.
+// Al pasar el mouse, la tarjeta sube y una línea de acento crece en el borde superior.
 export default function Services() {
   return (
     <section id="servicios" className="scroll-mt-16 border-t border-ink-800 py-24">

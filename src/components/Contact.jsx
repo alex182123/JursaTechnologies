@@ -3,6 +3,7 @@ import Reveal from './Reveal.jsx'
 import SectionHeader from './SectionHeader.jsx'
 import { contact } from '../data/site.js'
 
+// Opciones del selector "Tipo de proyecto".
 const projectTypes = ['Página web', 'Aplicación a la medida', 'Automatización', 'Soporte', 'Otro']
 
 const inputClass =
@@ -13,8 +14,10 @@ const inputClass =
 export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', type: projectTypes[0], message: '' })
 
+  // Actualiza el campo según su atributo "name" (name, email, type, message).
   const update = (e) => setForm({ ...form, [e.target.name]: e.target.value })
 
+  // Al enviar, abre el programa de correo del visitante con asunto y cuerpo ya escritos.
   const handleSubmit = (e) => {
     e.preventDefault()
     const subject = `Cotización: ${form.type} - ${form.name}`
@@ -22,6 +25,7 @@ export default function Contact() {
     window.location.href = `mailto:${contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
   }
 
+  // Enlace de WhatsApp con un mensaje inicial prellenado.
   const whatsappUrl = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(
     'Hola Jursa Technologies, me gustaría cotizar un proyecto.',
   )}`

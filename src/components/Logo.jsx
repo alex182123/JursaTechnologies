@@ -1,6 +1,9 @@
+// Logo de Jursa Technologies (ícono "J" + nombre). Al hacer clic vuelve al inicio.
+// El ícono usa las clases de color del tema, así que cambia solo con cada paleta.
 export default function Logo({ className = '' }) {
   return (
     <a href="#inicio" className={`flex items-center gap-2.5 ${className}`}>
+      {/* Ícono: cuadro redondeado con la "J" trazada y un punto de acento */}
       <svg viewBox="0 0 64 64" className="h-8 w-8" aria-hidden="true">
         <rect width="64" height="64" rx="14" className="fill-ink-800" />
         <path

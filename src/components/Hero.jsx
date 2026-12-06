@@ -7,6 +7,8 @@ const titleLines = [
   ['para', 'hacer'],
 ]
 
+// Un dato del hero. Si tiene "count", el número sube animado al entrar en pantalla;
+// si no, muestra "value" tal cual (ej. "1:1").
 function Stat({ stat, start, delay }) {
   const count = useCountUp(stat.count ?? 0, start)
   return (
@@ -19,12 +21,16 @@ function Stat({ stat, start, delay }) {
   )
 }
 
+// Portada: título animado, descripción, botones de acción y datos destacados.
+// Las animaciones de entrada usan animate-word-in con retrasos escalonados (animationDelay).
 export default function Hero() {
+  // La frase empieza a escribirse a los 800 ms, cuando ya entró "para hacer".
   const phrase = useTypewriter(heroPhrase, { startMs: 800 })
   const [statsRef, statsInView] = useInView()
 
   return (
     <section id="inicio" className="grid-bg animate-grid-pan relative overflow-hidden pt-16">
+      {/* Luces de fondo difuminadas que flotan despacio (decorativas) */}
       <div className="animate-float pointer-events-none absolute -top-40 right-0 h-[500px] w-[500px] rounded-full bg-accent/10 blur-3xl" />
       <div className="animate-float-slow pointer-events-none absolute -bottom-40 -left-20 h-[400px] w-[400px] rounded-full bg-accent-2/10 blur-3xl" />
 
@@ -38,6 +44,7 @@ export default function Hero() {
         </p>
 
         <h1 className="mt-6 max-w-3xl text-4xl font-semibold leading-tight tracking-tight sm:text-6xl">
+          {/* Texto completo para lectores de pantalla y SEO; la versión animada se oculta para ellos */}
           <span className="sr-only">Tecnología a la medida para hacer {heroPhrase}</span>
           <span aria-hidden="true">
             {titleLines.map((line, l) => (
@@ -53,6 +60,7 @@ export default function Hero() {
                 ))}
               </span>
             ))}
+            {/* Frase que se escribe sola + cursor parpadeante. min-h reserva la línea mientras está vacía */}
             <span
               className="animate-word-in block min-h-[1.25em] text-accent"
               style={{ animationDelay: '700ms' }}

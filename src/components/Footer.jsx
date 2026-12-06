@@ -1,5 +1,6 @@
 import Logo from './Logo.jsx'
 
+// Año actual para el copyright; se calcula una vez al cargar la página.
 const year = new Date().getFullYear()
 
 export default function Footer() {
