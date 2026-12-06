@@ -26,7 +26,7 @@ export default function About() {
         <ul className="space-y-4 self-center">
           {values.map((v, i) => (
             <li key={v} className="flex gap-4 rounded-xl border border-ink-700 bg-ink-950 p-5">
-              <span className="font-mono text-sm text-volt">{String(i + 1).padStart(2, '0')}</span>
+              <span className="font-mono text-sm text-accent-2">{String(i + 1).padStart(2, '0')}</span>
               <span>{v}</span>
             </li>
           ))}

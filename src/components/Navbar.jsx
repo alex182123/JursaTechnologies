@@ -22,7 +22,7 @@ export default function Navbar() {
 
         <a
           href="#contacto"
-          className="hidden rounded-full bg-volt px-4 py-2 text-sm font-medium text-ink-950 transition hover:bg-volt-dim md:inline-block"
+          className="hidden rounded-full bg-accent px-4 py-2 text-sm font-medium text-ink-950 transition hover:bg-accent-dim md:inline-block"
         >
           Cotizar proyecto
         </a>

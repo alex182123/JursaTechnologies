@@ -5,7 +5,7 @@ import { contact } from '../data/site.js'
 const projectTypes = ['Página web', 'Aplicación a la medida', 'Automatización', 'Soporte', 'Otro']
 
 const inputClass =
-  'mt-2 w-full rounded-lg border border-ink-700 bg-ink-950 px-4 py-3 text-ink-100 placeholder:text-ink-500 focus:border-volt focus:outline-none'
+  'mt-2 w-full rounded-lg border border-ink-700 bg-ink-950 px-4 py-3 text-ink-100 placeholder:text-ink-500 focus:border-accent focus:outline-none'
 
 // GitHub Pages es estático (sin backend): el formulario arma un correo prellenado.
 // Para recibir envíos directos se puede conectar luego un servicio como Formspree o EmailJS.
@@ -37,13 +37,13 @@ export default function Contact() {
             <div>
               <dt className="font-mono text-xs text-ink-500">CORREO</dt>
               <dd className="mt-1">
-                <a href={`mailto:${contact.email}`} className="hover:text-volt">{contact.email}</a>
+                <a href={`mailto:${contact.email}`} className="hover:text-accent">{contact.email}</a>
               </dd>
             </div>
             <div>
               <dt className="font-mono text-xs text-ink-500">WHATSAPP</dt>
               <dd className="mt-1">
-                <a href={whatsappUrl} target="_blank" rel="noreferrer" className="hover:text-volt">
+                <a href={whatsappUrl} target="_blank" rel="noreferrer" className="hover:text-accent">
                   Escríbenos directo
                 </a>
               </dd>
@@ -91,7 +91,7 @@ export default function Contact() {
 
           <button
             type="submit"
-            className="w-full rounded-full bg-volt px-6 py-3 font-medium text-ink-950 transition hover:bg-volt-dim"
+            className="w-full rounded-full bg-accent px-6 py-3 font-medium text-ink-950 transition hover:bg-accent-dim"
           >
             Enviar solicitud
           </button>

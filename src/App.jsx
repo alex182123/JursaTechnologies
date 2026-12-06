@@ -5,6 +5,7 @@ import About from './components/About.jsx'
 import Process from './components/Process.jsx'
 import Contact from './components/Contact.jsx'
 import Footer from './components/Footer.jsx'
+import ThemeSwitcher from './components/ThemeSwitcher.jsx'
 
 export default function App() {
   return (
@@ -18,6 +19,7 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
+      <ThemeSwitcher />
     </>
   )
 }

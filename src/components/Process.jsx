@@ -12,7 +12,7 @@ export default function Process() {
         <ol className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((step, i) => (
             <li key={step.title} className="relative border-l border-ink-700 pl-6">
-              <span className="absolute -left-[5px] top-1 h-2.5 w-2.5 rounded-full bg-volt" />
+              <span className="absolute -left-[5px] top-1 h-2.5 w-2.5 rounded-full bg-accent" />
               <p className="font-mono text-xs text-ink-500">PASO {i + 1}</p>
               <h3 className="mt-2 text-lg font-semibold">{step.title}</h3>
               <p className="mt-2 text-sm text-ink-300">{step.description}</p>

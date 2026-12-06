@@ -3,16 +3,17 @@ import { stats } from '../data/site.js'
 export default function Hero() {
   return (
     <section id="inicio" className="grid-bg relative overflow-hidden pt-16">
-      <div className="pointer-events-none absolute -top-40 right-0 h-[500px] w-[500px] rounded-full bg-volt/10 blur-3xl" />
+      <div className="pointer-events-none absolute -top-40 right-0 h-[500px] w-[500px] rounded-full bg-accent/10 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-40 -left-20 h-[400px] w-[400px] rounded-full bg-accent-2/10 blur-3xl" />
 
       <div className="relative mx-auto max-w-6xl px-6 py-24 sm:py-32">
         <p className="inline-flex items-center gap-2 rounded-full border border-ink-700 bg-ink-900 px-3 py-1 font-mono text-xs text-ink-300">
-          <span className="h-1.5 w-1.5 rounded-full bg-volt" />
+          <span className="h-1.5 w-1.5 rounded-full bg-accent" />
           Disponible para nuevos proyectos
         </p>
 
         <h1 className="mt-6 max-w-3xl text-4xl font-semibold leading-tight tracking-tight sm:text-6xl">
-          Tecnología a la medida para hacer <span className="text-volt">crecer tu negocio</span>.
+          Tecnología a la medida para hacer <span className="text-accent">crecer tu negocio</span>.
         </h1>
 
         <p className="mt-6 max-w-xl text-lg text-ink-300">
@@ -23,7 +24,7 @@ export default function Hero() {
         <div className="mt-10 flex flex-wrap gap-4">
           <a
             href="#contacto"
-            className="rounded-full bg-volt px-6 py-3 font-medium text-ink-950 transition hover:bg-volt-dim"
+            className="rounded-full bg-accent px-6 py-3 font-medium text-ink-950 transition hover:bg-accent-dim"
           >
             Solicitar cotización
           </a>

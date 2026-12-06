@@ -53,3 +53,11 @@ export const stats = [
   { value: '24h', label: 'Tiempo de respuesta' },
   { value: '1:1', label: 'Atención directa' },
 ]
+
+// Paletas disponibles (ver src/index.css). "swatch" = colores de la muestra en el selector.
+export const themes = [
+  { id: 'original', label: 'Original', swatch: ['#0b0f14', '#c6f432'] },
+  { id: 'azul', label: 'Azul', swatch: ['#0a1226', '#4f8cff'] },
+  { id: 'cafe', label: 'Café', swatch: ['#f6efe6', '#7a4a2a'] },
+  { id: 'verde-morado', label: 'Verde y morado', swatch: ['#4ade80', '#a855f7'] },
+]

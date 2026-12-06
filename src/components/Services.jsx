@@ -12,7 +12,7 @@ export default function Services() {
         <div className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-ink-700 bg-ink-700 sm:grid-cols-2">
           {services.map((s) => (
             <article key={s.code} className="group bg-ink-900 p-8 transition hover:bg-ink-800">
-              <span className="font-mono text-sm text-ink-500 transition group-hover:text-volt">{s.code}</span>
+              <span className="font-mono text-sm text-ink-500 transition group-hover:text-accent">{s.code}</span>
               <h3 className="mt-4 text-xl font-semibold">{s.title}</h3>
               <p className="mt-3 text-ink-300">{s.description}</p>
             </article>

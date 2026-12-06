@@ -6,11 +6,11 @@ export default function Logo({ className = '' }) {
         <path
           d="M38 14v24a10 10 0 0 1-20 0"
           fill="none"
-          className="stroke-volt"
+          className="stroke-accent"
           strokeWidth="7"
           strokeLinecap="round"
         />
-        <circle cx="46" cy="14" r="4" className="fill-volt" />
+        <circle cx="46" cy="14" r="4" className="fill-accent" />
       </svg>
       <span className="text-lg font-semibold tracking-tight">
         Jursa<span className="text-ink-300"> Technologies</span>
