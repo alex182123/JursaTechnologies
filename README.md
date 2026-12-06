@@ -32,3 +32,7 @@ npm run preview  # sirve el build localmente
 
 GitHub Pages no tiene backend. El formulario abre el cliente de correo con el mensaje prellenado.
 Para recibir envíos directos, conectar un servicio como Formspree o EmailJS.
+
+## Documentación
+
+- [Agregar logos de clientes](documentation/clientes.md)
