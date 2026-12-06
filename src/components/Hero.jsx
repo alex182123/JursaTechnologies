@@ -1,4 +1,4 @@
-import { heroPhrases, stats } from '../data/site.js'
+import { heroPhrase, stats } from '../data/site.js'
 import { useCountUp, useInView, useTypewriter } from '../hooks/animation.js'
 
 // Dos líneas fijas + frase animada en la tercera, para que el layout no salte.
@@ -20,7 +20,7 @@ function Stat({ stat, start, delay }) {
 }
 
 export default function Hero() {
-  const phrase = useTypewriter(heroPhrases)
+  const phrase = useTypewriter(heroPhrase, { startMs: 800 })
   const [statsRef, statsInView] = useInView()
 
   return (
@@ -38,7 +38,7 @@ export default function Hero() {
         </p>
 
         <h1 className="mt-6 max-w-3xl text-4xl font-semibold leading-tight tracking-tight sm:text-6xl">
-          <span className="sr-only">Tecnología a la medida para hacer {heroPhrases[0]}</span>
+          <span className="sr-only">Tecnología a la medida para hacer {heroPhrase}</span>
           <span aria-hidden="true">
             {titleLines.map((line, l) => (
               <span key={l} className="block">
@@ -54,7 +54,7 @@ export default function Hero() {
               </span>
             ))}
             <span
-              className="animate-word-in block min-h-[2.5em] text-accent sm:min-h-[1.25em]"
+              className="animate-word-in block min-h-[1.25em] text-accent"
               style={{ animationDelay: '700ms' }}
             >
               {phrase}

@@ -56,8 +56,8 @@ export const stats = [
   { value: '1:1', label: 'Atención directa' },
 ]
 
-// Frases que se escriben y borran solas en el título del hero.
-export const heroPhrases = ['crecer tu negocio', 'automatizar procesos', 'destacar en línea', 'vender más online']
+// Frase que se escribe sola, letra por letra, en el título del hero.
+export const heroPhrase = 'crecer tu negocio'
 
 // Paletas disponibles (ver src/index.css). "swatch" = colores de la muestra en el selector.
 export const themes = [

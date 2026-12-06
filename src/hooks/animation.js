@@ -49,32 +49,19 @@ export function useCountUp(target, start, duration = 1400) {
   return reduced && start ? target : value
 }
 
-// Escribe y borra las frases en bucle. Empieza mostrando la primera completa.
-export function useTypewriter(phrases, { typeMs = 70, deleteMs = 35, holdMs = 2200 } = {}) {
-  const [index, setIndex] = useState(0)
-  const [text, setText] = useState(phrases[0])
-  const [deleting, setDeleting] = useState(false)
+// Escribe la frase letra por letra una sola vez, después de startMs.
+export function useTypewriter(phrase, { startMs = 0, typeMs = 75 } = {}) {
+  const [length, setLength] = useState(0)
+  const reduced = prefersReducedMotion()
 
   useEffect(() => {
-    if (prefersReducedMotion()) return
-    const phrase = phrases[index % phrases.length]
-    let timeout
-
-    if (!deleting && text === phrase) {
-      timeout = setTimeout(() => setDeleting(true), holdMs)
-    } else if (deleting && text === '') {
-      timeout = setTimeout(() => {
-        setDeleting(false)
-        setIndex((i) => i + 1)
-      }, 300)
-    } else {
-      const next = deleting ? phrase.slice(0, text.length - 1) : phrase.slice(0, text.length + 1)
-      timeout = setTimeout(() => setText(next), deleting ? deleteMs : typeMs)
-    }
+    if (reduced || length >= phrase.length) return
+    const timeout = setTimeout(() => setLength((n) => n + 1), length === 0 ? startMs : typeMs)
     return () => clearTimeout(timeout)
-  }, [text, deleting, index, phrases, typeMs, deleteMs, holdMs])
+  }, [length, phrase, startMs, typeMs, reduced])
 
-  return text
+  // Sin animación: muestra la frase completa directo.
+  return reduced ? phrase : phrase.slice(0, length)
 }
 
 // Progreso de scroll de la página, de 0 a 1.
