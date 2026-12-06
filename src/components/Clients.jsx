@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import Reveal from './Reveal.jsx'
 import SectionHeader from './SectionHeader.jsx'
 import { clients } from '../data/site.js'
@@ -5,15 +6,78 @@ import { clients } from '../data/site.js'
 // Mínimo de logos por vuelta para que la cinta cubra pantallas anchas sin huecos.
 const MIN_PER_LOOP = 10
 
+// Color de fondo detectado por logo (la cinta repite cada logo, así se calcula una sola vez).
+const edgeColorCache = new Map()
+
+// Promedia los píxeles del contorno de la imagen. Devuelve null si el contorno es casi todo transparente.
+function getEdgeColor(img) {
+  const scale = Math.min(1, 120 / Math.max(img.naturalWidth, img.naturalHeight))
+  const w = Math.max(1, Math.round(img.naturalWidth * scale))
+  const h = Math.max(1, Math.round(img.naturalHeight * scale))
+  const canvas = document.createElement('canvas')
+  canvas.width = w
+  canvas.height = h
+  const ctx = canvas.getContext('2d', { willReadFrequently: true })
+  ctx.drawImage(img, 0, 0, w, h)
+  const { data } = ctx.getImageData(0, 0, w, h)
+
+  let r = 0, g = 0, b = 0, opaque = 0, total = 0
+  const add = (x, y) => {
+    const i = (y * w + x) * 4
+    total++
+    if (data[i + 3] < 128) return
+    r += data[i]
+    g += data[i + 1]
+    b += data[i + 2]
+    opaque++
+  }
+  for (let x = 0; x < w; x++) {
+    add(x, 0)
+    add(x, h - 1)
+  }
+  for (let y = 1; y < h - 1; y++) {
+    add(0, y)
+    add(w - 1, y)
+  }
+
+  if (opaque < total / 2) return null
+  return `rgb(${Math.round(r / opaque)}, ${Math.round(g / opaque)}, ${Math.round(b / opaque)})`
+}
+
 function ClientLogo({ client }) {
-  if (client.logo) {
+  const src = client.logo ? `${import.meta.env.BASE_URL}${client.logo}` : null
+  // bg en site.js fija el color a mano; si no, se detecta del contorno del logo. Blanco mientras carga o si es transparente.
+  const [edgeColor, setEdgeColor] = useState(() => edgeColorCache.get(src) ?? null)
+  const background = client.bg ?? edgeColor ?? '#ffffff'
+
+  function handleLoad(e) {
+    if (client.bg) return
+    if (edgeColorCache.has(src)) {
+      setEdgeColor(edgeColorCache.get(src))
+      return
+    }
+    let color = null
+    try {
+      color = getEdgeColor(e.currentTarget)
+    } catch {
+      // Canvas bloqueado (imagen de otro dominio): se queda en blanco.
+    }
+    edgeColorCache.set(src, color)
+    setEdgeColor(color)
+  }
+
+  if (src) {
     return (
-      <div className="flex h-20 w-56 shrink-0 items-center justify-center rounded-xl bg-white px-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-accent/20">
+      <div
+        style={{ backgroundColor: background }}
+        className="flex h-20 w-56 shrink-0 items-center justify-center overflow-hidden rounded-xl px-4 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-accent/20"
+      >
         <img
-          src={`${import.meta.env.BASE_URL}${client.logo}`}
+          src={src}
           alt={client.name}
           loading="lazy"
-          className="max-h-12 max-w-full object-contain"
+          onLoad={handleLoad}
+          className="max-h-16 max-w-full object-contain"
         />
       </div>
     )

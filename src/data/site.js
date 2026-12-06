@@ -67,8 +67,9 @@ export const themes = [
 
 // Clientes que aparecen en la cinta de logos.
 // logo: ruta dentro de public/ (ej. 'clientes/mi-cliente.png'). Sin logo se muestra un espacio de ejemplo.
+// La tarjeta toma sola el color del contorno del logo. bg (opcional) fija el color a mano, ej. bg: '#2b1a24'.
 export const clients = [
   { name: 'Aroma Brumoso', logo: 'clientes/aroma-brumoso.png' },
-  { name: 'Tu marca aquí' },
+  { name: 'Aromas Tiquicia', logo: 'clientes/aromas-tiquicia.png' },
   { name: 'Tu marca aquí' },
 ]
