@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import Reveal from './Reveal.jsx'
 import SectionHeader from './SectionHeader.jsx'
 import { contact } from '../data/site.js'
 
@@ -33,7 +34,7 @@ export default function Contact() {
             Escríbenos y te enviamos una cotización sin compromiso en menos de 24 horas.
           </SectionHeader>
 
-          <dl className="mt-10 space-y-6">
+          <Reveal as="dl" delay={300} className="mt-10 space-y-6">
             <div>
               <dt className="font-mono text-xs text-ink-500">CORREO</dt>
               <dd className="mt-1">
@@ -52,10 +53,11 @@ export default function Contact() {
               <dt className="font-mono text-xs text-ink-500">UBICACIÓN</dt>
               <dd className="mt-1">{contact.location}</dd>
             </div>
-          </dl>
+          </Reveal>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-5 rounded-2xl border border-ink-700 bg-ink-950/50 p-8 lg:col-span-3">
+        <Reveal from="right" delay={150} className="lg:col-span-3">
+        <form onSubmit={handleSubmit} className="space-y-5 rounded-2xl border border-ink-700 bg-ink-950/50 p-8 transition duration-300 focus-within:border-accent/50">
           <div className="grid gap-5 sm:grid-cols-2">
             <label className="block text-sm text-ink-300">
               Nombre
@@ -91,11 +93,12 @@ export default function Contact() {
 
           <button
             type="submit"
-            className="w-full rounded-full bg-accent px-6 py-3 font-medium text-ink-950 transition hover:bg-accent-dim"
+            className="w-full rounded-full bg-accent px-6 py-3 font-medium text-ink-950 transition hover:-translate-y-0.5 hover:bg-accent-dim active:translate-y-0"
           >
             Enviar solicitud
           </button>
         </form>
+        </Reveal>
       </div>
     </section>
   )

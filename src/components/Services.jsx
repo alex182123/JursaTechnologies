@@ -1,3 +1,4 @@
+import Reveal from './Reveal.jsx'
 import SectionHeader from './SectionHeader.jsx'
 import { services } from '../data/site.js'
 
@@ -9,13 +10,19 @@ export default function Services() {
           Soluciones digitales pensadas para emprendedores, pymes y equipos que quieren trabajar mejor.
         </SectionHeader>
 
-        <div className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-ink-700 bg-ink-700 sm:grid-cols-2">
-          {services.map((s) => (
-            <article key={s.code} className="group bg-ink-900 p-8 transition hover:bg-ink-800">
+        <div className="mt-14 grid gap-4 sm:grid-cols-2">
+          {services.map((s, i) => (
+            <Reveal
+              as="article"
+              key={s.code}
+              delay={i * 120}
+              className="group relative overflow-hidden rounded-2xl border border-ink-700 bg-ink-900 p-8 transition duration-300 hover:-translate-y-1 hover:border-accent/50 hover:bg-ink-800"
+            >
+              <span className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-accent transition-transform duration-500 group-hover:scale-x-100" />
               <span className="font-mono text-sm text-ink-500 transition group-hover:text-accent">{s.code}</span>
               <h3 className="mt-4 text-xl font-semibold">{s.title}</h3>
               <p className="mt-3 text-ink-300">{s.description}</p>
-            </article>
+            </Reveal>
           ))}
         </div>
       </div>

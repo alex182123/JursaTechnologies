@@ -11,6 +11,7 @@ export const navLinks = [
   { href: '#servicios', label: 'Servicios' },
   { href: '#nosotros', label: 'Nosotros' },
   { href: '#proceso', label: 'Proceso' },
+  { href: '#clientes', label: 'Clientes' },
   { href: '#contacto', label: 'Contacto' },
 ]
 
@@ -48,14 +49,39 @@ export const steps = [
   { title: 'Lanzamos', description: 'Publicamos, capacitamos y quedamos para soporte.' },
 ]
 
+// Datos del hero. Si "count" existe, el número sube animado hasta ese valor.
 export const stats = [
-  { value: '100%', label: 'Proyectos a la medida' },
-  { value: '24h', label: 'Tiempo de respuesta' },
+  { count: 100, suffix: '%', label: 'Proyectos a la medida' },
+  { count: 24, suffix: 'h', label: 'Tiempo de respuesta' },
   { value: '1:1', label: 'Atención directa' },
 ]
+
+// Frases que se escriben y borran solas en el título del hero.
+export const heroPhrases = ['crecer tu negocio', 'automatizar procesos', 'destacar en línea', 'vender más online']
 
 // Paletas disponibles (ver src/index.css). "swatch" = colores de la muestra en el selector.
 export const themes = [
   { id: 'original', label: 'Original', swatch: ['#0b0f14', '#c6f432'] },
   { id: 'azul', label: 'Azul', swatch: ['#0a1226', '#4f8cff'] },
+]
+
+// VISTA PREVIA de la sección Clientes: datos de ejemplo, reemplazar por clientes reales.
+export const clients = ['Cliente 01', 'Cliente 02', 'Cliente 03', 'Cliente 04', 'Cliente 05', 'Cliente 06']
+
+export const testimonials = [
+  {
+    quote: 'Aquí irá el comentario de un cliente sobre su experiencia trabajando con Jursa Technologies.',
+    author: 'Nombre del cliente',
+    role: 'Cargo · Empresa',
+  },
+  {
+    quote: 'Espacio para un testimonio real: qué problema se resolvió y qué resultado obtuvo.',
+    author: 'Otro cliente',
+    role: 'Cargo · Empresa',
+  },
+  {
+    quote: 'Un tercer testimonio para mostrar confianza y resultados a nuevos clientes.',
+    author: 'Tercer cliente',
+    role: 'Cargo · Empresa',
+  },
 ]

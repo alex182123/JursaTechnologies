@@ -1,3 +1,4 @@
+import Reveal from './Reveal.jsx'
 import SectionHeader from './SectionHeader.jsx'
 import { steps } from '../data/site.js'
 
@@ -11,12 +12,18 @@ export default function Process() {
 
         <ol className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((step, i) => (
-            <li key={step.title} className="relative border-l border-ink-700 pl-6">
-              <span className="absolute -left-[5px] top-1 h-2.5 w-2.5 rounded-full bg-accent" />
+            <Reveal as="li" key={step.title} delay={i * 150} className="group relative border-l border-ink-700 pl-6">
+              <span className="absolute -left-[5px] top-1 flex h-2.5 w-2.5">
+                <span
+                  className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60"
+                  style={{ animationDelay: `${i * 400}ms`, animationDuration: '2s' }}
+                />
+                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-accent" />
+              </span>
               <p className="font-mono text-xs text-ink-500">PASO {i + 1}</p>
-              <h3 className="mt-2 text-lg font-semibold">{step.title}</h3>
+              <h3 className="mt-2 text-lg font-semibold transition group-hover:text-accent">{step.title}</h3>
               <p className="mt-2 text-sm text-ink-300">{step.description}</p>
-            </li>
+            </Reveal>
           ))}
         </ol>
       </div>
