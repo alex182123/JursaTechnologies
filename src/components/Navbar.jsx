@@ -1,0 +1,60 @@
+import { useState } from 'react'
+import Logo from './Logo.jsx'
+import { navLinks } from '../data/site.js'
+
+export default function Navbar() {
+  const [open, setOpen] = useState(false)
+
+  return (
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-ink-700/60 bg-ink-950/80 backdrop-blur">
+      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
+        <Logo />
+
+        <ul className="hidden items-center gap-8 md:flex">
+          {navLinks.map((link) => (
+            <li key={link.href}>
+              <a href={link.href} className="text-sm text-ink-300 transition hover:text-ink-100">
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <a
+          href="#contacto"
+          className="hidden rounded-full bg-volt px-4 py-2 text-sm font-medium text-ink-950 transition hover:bg-volt-dim md:inline-block"
+        >
+          Cotizar proyecto
+        </a>
+
+        <button
+          type="button"
+          onClick={() => setOpen(!open)}
+          className="rounded-md p-2 text-ink-300 md:hidden"
+          aria-label="Abrir menú"
+          aria-expanded={open}
+        >
+          <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2">
+            {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+          </svg>
+        </button>
+      </nav>
+
+      {open && (
+        <ul className="space-y-1 border-t border-ink-700/60 px-6 py-4 md:hidden">
+          {navLinks.map((link) => (
+            <li key={link.href}>
+              <a
+                href={link.href}
+                onClick={() => setOpen(false)}
+                className="block py-2 text-ink-300 hover:text-ink-100"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </header>
+  )
+}

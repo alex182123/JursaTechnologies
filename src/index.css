@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-ink-950: #07090c;
+  --color-ink-900: #0b0f14;
+  --color-ink-800: #121821;
+  --color-ink-700: #1c2430;
+  --color-ink-500: #4a5566;
+  --color-ink-300: #9aa5b5;
+  --color-ink-100: #e6ebf2;
+
+  --color-volt: #c6f432;
+  --color-volt-dim: #9cc21f;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-ink-950 font-sans text-ink-100 antialiased;
+}
+
+::selection {
+  @apply bg-volt text-ink-950;
+}
+
+/* Fondo de cuadrícula técnica */
+.grid-bg {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
