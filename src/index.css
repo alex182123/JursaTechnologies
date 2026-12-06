@@ -44,39 +44,6 @@
   --color-accent-2: #38bdf8;
 }
 
-/* Café: fondo crema claro + café espresso y caramelo */
-[data-theme="cafe"] {
-  --color-ink-950: #f6efe6;
-  --color-ink-900: #efe4d6;
-  --color-ink-800: #e6d6c3;
-  --color-ink-700: #d6c1a8;
-  --color-ink-500: #9a7b5f;
-  --color-ink-300: #6b4f3a;
-  --color-ink-100: #2b1d14;
-
-  --color-accent: #7a4a2a;
-  --color-accent-dim: #5e3820;
-  --color-accent-2: #b0743c;
-
-  --grid-line: rgb(60 30 10 / 0.06);
-  color-scheme: light;
-}
-
-/* Verde y morado: fondo violeta oscuro + verde menta y morado */
-[data-theme="verde-morado"] {
-  --color-ink-950: #0d0716;
-  --color-ink-900: #140b22;
-  --color-ink-800: #1d1130;
-  --color-ink-700: #2e1d4a;
-  --color-ink-500: #6b5a8c;
-  --color-ink-300: #b3a6cc;
-  --color-ink-100: #f0eaff;
-
-  --color-accent: #4ade80;
-  --color-accent-dim: #22c55e;
-  --color-accent-2: #a855f7;
-}
-
 html {
   scroll-behavior: smooth;
 }

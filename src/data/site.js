@@ -58,6 +58,4 @@ export const stats = [
 export const themes = [
   { id: 'original', label: 'Original', swatch: ['#0b0f14', '#c6f432'] },
   { id: 'azul', label: 'Azul', swatch: ['#0a1226', '#4f8cff'] },
-  { id: 'cafe', label: 'Café', swatch: ['#f6efe6', '#7a4a2a'] },
-  { id: 'verde-morado', label: 'Verde y morado', swatch: ['#4ade80', '#a855f7'] },
 ]
